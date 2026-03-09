@@ -2,7 +2,7 @@
 
 /**
  * Plugin Name:       SwiftMail SMTP
- * Plugin URI:        https://github.com/suchandandev09/swift-mail-smtp
+ * Plugin URI:        https://github.com/suchandandev09/swiftmail-smtp
  * Description:       Lightweight SMTP mailer for WordPress — configure outgoing email reliably and securely with AES-256 password encryption.
  * Version:           1.1.0
  * Requires at least: 5.9
