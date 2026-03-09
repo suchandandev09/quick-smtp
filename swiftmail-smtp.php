@@ -75,7 +75,6 @@ final class SwiftMail_SMTP_Plugin {
 	 * Constructor — registers all hooks.
 	 */
 	private function __construct() {
-		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'admin_menu', array( $this, 'add_settings_page' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'phpmailer_init', array( $this, 'configure_phpmailer' ) );
@@ -85,17 +84,6 @@ final class SwiftMail_SMTP_Plugin {
 		add_action( 'wp_mail_failed', array( $this, 'capture_mail_error' ) );
 		add_action( 'admin_post_swiftmail_test_email', array( $this, 'handle_test_email' ) );
 		add_filter( 'wp_mail', array( $this, 'log_before_send' ) );
-	}
-
-	/**
-	 * Load plugin translations.
-	 */
-	public function load_textdomain(): void {
-		load_plugin_textdomain(
-			'swiftmail-smtp',
-			false,
-			dirname( plugin_basename( SWIFTMAIL_SMTP_FILE ) ) . '/languages'
-		);
 	}
 
 	/**

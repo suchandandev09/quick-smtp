@@ -1,14 +1,14 @@
-# SwiftMail SMTP
+# Quick SMTP
 
 Lightweight SMTP mailer for WordPress — configure outgoing email reliably and securely with AES-256 password encryption.
 
 ## Description
 
-SwiftMail SMTP replaces WordPress's default PHP `mail()` function with a proper SMTP connection, so your emails actually get delivered and don't land in spam.
+Quick SMTP replaces WordPress's default PHP `mail()` function with a proper SMTP connection, so your emails actually get delivered and don't land in spam.
 
 ### Key Features
 
-- Simple settings page under **Settings → SwiftMail SMTP**
+- Simple settings page under **Settings → Quick SMTP**
 - Supports SSL and TLS encryption
 - SMTP password stored encrypted at rest using AES-256-CBC (requires PHP OpenSSL extension)
 - From Email and From Name pre-filled from your site settings
@@ -39,9 +39,9 @@ SwiftMail SMTP replaces WordPress's default PHP `mail()` function with a proper 
 
 ## Installation
 
-1. Upload the `swiftmail-smtp` folder to `/wp-content/plugins/`, or install directly via **Plugins → Add New** in the WordPress dashboard.
+1. Upload the `quick-smtp` folder to `/wp-content/plugins/`, or install directly via **Plugins → Add New** in the WordPress dashboard.
 2. Activate the plugin through the **Plugins** menu.
-3. Navigate to **Settings → SwiftMail SMTP**.
+3. Navigate to **Settings → Quick SMTP**.
 4. Enter your SMTP host, port, encryption type, username, and password.
 5. Click **Save Settings**.
 6. Click **Send Test Email** to verify the connection.
@@ -52,7 +52,7 @@ SwiftMail SMTP replaces WordPress's default PHP `mail()` function with a proper 
 
 | Field | Description |
 |---|---|
-| **Enable SwiftMail SMTP** | Toggle the plugin on or off. |
+| **Enable Quick SMTP** | Toggle the plugin on or off. |
 | **SMTP Host** | The hostname of your SMTP server (e.g., `smtp.gmail.com`). |
 | **SMTP Port** | The port your server listens on (commonly `587` for TLS, `465` for SSL). |
 | **Encryption** | `None`, `SSL`, or `TLS` (recommended). |
@@ -96,8 +96,8 @@ Password:   your account password (or App Password if required)
 ### Project Structure
 
 ```
-swiftmail-smtp/
-├── swiftmail-smtp.php    # Main plugin file (singleton class, hooks, settings, SMTP config)
+quick-smtp/
+├── quick-smtp.php    # Main plugin file (singleton class, hooks, settings, SMTP config)
 ├── uninstall.php         # Clean removal of all plugin data (including multisite)
 ├── readme.txt            # WordPress.org plugin directory readme
 ├── languages/            # Translation files (.pot/.po/.mo)
@@ -107,10 +107,10 @@ swiftmail-smtp/
 
 ### Architecture
 
-The plugin is built as a single-file singleton class (`SwiftMail_SMTP_Plugin`) that:
+The plugin is built as a single-file singleton class (`Quick_SMTP_Plugin`) that:
 
 1. **Registers hooks** in the constructor — admin menu, settings API, `phpmailer_init`, mail filters, email logging, and the test-email handler.
-2. **Stores settings** using the WordPress Options API under the key `swiftmail_smtp_settings`.
+2. **Stores settings** using the WordPress Options API under the key `quick_smtp_settings`.
 3. **Encrypts the SMTP password** at rest using AES-256-CBC via PHP's OpenSSL extension, with the encryption key derived from the site's `AUTH_SALT`.
 4. **Configures PHPMailer** on `phpmailer_init` to use the saved SMTP settings instead of PHP's `mail()`.
 5. **Logs outgoing emails** via the `wp_mail` filter, keeping the most recent 20 entries for debugging.
@@ -120,11 +120,11 @@ The plugin is built as a single-file singleton class (`SwiftMail_SMTP_Plugin`) t
 
 | Constant / Class Constant | Value | Purpose |
 |---|---|---|
-| `SWIFTMAIL_SMTP_VERSION` | `1.1.0` | Plugin version |
-| `SWIFTMAIL_SMTP_FILE` | `__FILE__` | Plugin entry file path |
-| `SWIFTMAIL_SMTP_DIR` | `plugin_dir_path(__FILE__)` | Plugin directory path |
-| `OPTION_KEY` | `swiftmail_smtp_settings` | Settings option key |
-| `LOG_OPTION_KEY` | `swiftmail_smtp_email_log` | Email log option key |
+| `QUICK_SMTP_VERSION` | `1.1.0` | Plugin version |
+| `QUICK_SMTP_FILE` | `__FILE__` | Plugin entry file path |
+| `QUICK_SMTP_DIR` | `plugin_dir_path(__FILE__)` | Plugin directory path |
+| `OPTION_KEY` | `quick_smtp_settings` | Settings option key |
+| `LOG_OPTION_KEY` | `quick_smtp_email_log` | Email log option key |
 | `LOG_MAX_ENTRIES` | `20` | Max email log entries retained |
 | `ENCRYPTION_PREFIX` | `enc:v1:` | Prefix for encrypted password values |
 
@@ -140,7 +140,7 @@ The plugin is built as a single-file singleton class (`SwiftMail_SMTP_Plugin`) t
 | `wp_mail_from` | Filter | Override the From email address |
 | `wp_mail_from_name` | Filter | Override the From name |
 | `wp_mail_failed` | Action | Capture and store mail errors |
-| `admin_post_swiftmail_test_email` | Action | Handle test email form submission |
+| `admin_post_quick_smtp_test_email` | Action | Handle test email form submission |
 | `plugin_action_links_*` | Filter | Add "Settings" link in Plugins list |
 
 ### Security
@@ -154,9 +154,9 @@ The plugin is built as a single-file singleton class (`SwiftMail_SMTP_Plugin`) t
 
 When deleted via the WordPress dashboard, the plugin removes:
 
-- `swiftmail_smtp_settings` option
-- `swiftmail_smtp_last_error` transient
-- `swiftmail_smtp_test_result` transient
+- `quick_smtp_settings` option
+- `quick_smtp_last_error` transient
+- `quick_smtp_test_result` transient
 
 On multisite networks, cleanup runs for every sub-site.
 
@@ -200,4 +200,4 @@ GPL-2.0-or-later — see [LICENSE](https://www.gnu.org/licenses/gpl-2.0.html).
 
 **Suchandan Haldar**
 - [WordPress Profile](https://profiles.wordpress.org/suchandan/)
-- [GitHub](https://github.com/suchandandev09/swiftmail-smtp)
+- [GitHub](https://github.com/suchandandev09/quick-smtp)

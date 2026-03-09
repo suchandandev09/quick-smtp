@@ -21,9 +21,9 @@ delete_transient( 'swiftmail_smtp_test_result' );
 
 // Multisite: remove settings from every sub-site.
 if ( is_multisite() ) {
-	$sites = get_sites( array( 'fields' => 'ids', 'number' => 0 ) );
-	foreach ( $sites as $site_id ) {
-		switch_to_blog( $site_id );
+	$swiftmail_smtp_sites = get_sites( array( 'fields' => 'ids', 'number' => 0 ) );
+	foreach ( $swiftmail_smtp_sites as $swiftmail_smtp_site_id ) {
+		switch_to_blog( $swiftmail_smtp_site_id );
 		delete_option( 'swiftmail_smtp_settings' );
 		delete_transient( 'swiftmail_smtp_last_error' );
 		delete_transient( 'swiftmail_smtp_test_result' );
