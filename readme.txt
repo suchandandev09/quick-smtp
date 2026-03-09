@@ -41,7 +41,7 @@ SMTP credentials you enter are stored only in your WordPress database.
 
 == Installation ==
 
-1. Upload the `swift-mail-smtp` folder to the `/wp-content/plugins/` directory, or install directly via
+1. Upload the `swiftmail-smtp` folder to the `/wp-content/plugins/` directory, or install directly via
    **Plugins → Add New** in your WordPress dashboard.
 2. Activate the plugin through the **Plugins** menu.
 3. Go to **Settings → SwiftMail SMTP**.

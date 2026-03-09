@@ -39,7 +39,7 @@ SwiftMail SMTP replaces WordPress's default PHP `mail()` function with a proper 
 
 ## Installation
 
-1. Upload the `swift-mail-smtp` folder to `/wp-content/plugins/`, or install directly via **Plugins → Add New** in the WordPress dashboard.
+1. Upload the `swiftmail-smtp` folder to `/wp-content/plugins/`, or install directly via **Plugins → Add New** in the WordPress dashboard.
 2. Activate the plugin through the **Plugins** menu.
 3. Navigate to **Settings → SwiftMail SMTP**.
 4. Enter your SMTP host, port, encryption type, username, and password.
@@ -96,12 +96,12 @@ Password:   your account password (or App Password if required)
 ### Project Structure
 
 ```
-swift-mail-smtp/
-├── swift-mail-smtp.php   # Main plugin file (singleton class, hooks, settings, SMTP config)
+swiftmail-smtp/
+├── swiftmail-smtp.php    # Main plugin file (singleton class, hooks, settings, SMTP config)
 ├── uninstall.php         # Clean removal of all plugin data (including multisite)
 ├── readme.txt            # WordPress.org plugin directory readme
 ├── languages/            # Translation files (.pot/.po/.mo)
-│   └── .gitkeep
+│   └── index.php
 └── README.md             # This file
 ```
 
@@ -200,5 +200,4 @@ GPL-2.0-or-later — see [LICENSE](https://www.gnu.org/licenses/gpl-2.0.html).
 
 **Suchandan Haldar**
 - [WordPress Profile](https://profiles.wordpress.org/suchandan/)
-- [GitHub](https://github.com/suchandandev09/swift-mail-smtp)
-# swift-mail-smtp
+- [GitHub](https://github.com/suchandandev09/swiftmail-smtp)
