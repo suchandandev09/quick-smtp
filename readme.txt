@@ -1,4 +1,4 @@
-=== SwiftMail SMTP ===
+=== Quick SMTP ===
 Contributors: suchandanhaldar
 Tags: smtp, email, mail, phpmailer, gmail
 Requires at least: 5.9
@@ -12,12 +12,12 @@ Lightweight SMTP mailer for WordPress — configure outgoing email reliably and 
 
 == Description ==
 
-SwiftMail SMTP replaces WordPress's default PHP `mail()` function with a proper SMTP connection, so your
+Quick SMTP replaces WordPress's default PHP `mail()` function with a proper SMTP connection, so your
 emails actually get delivered and don't land in spam.
 
 **Key features:**
 
-* Simple settings page under **Settings → SwiftMail SMTP**
+* Simple settings page under **Settings → Quick SMTP**
 * Supports SSL and TLS encryption
 * SMTP password stored encrypted at rest using AES-256-CBC (requires PHP OpenSSL extension)
 * From Email and From Name pre-filled from your site settings
@@ -41,10 +41,10 @@ SMTP credentials you enter are stored only in your WordPress database.
 
 == Installation ==
 
-1. Upload the `swiftmail-smtp` folder to the `/wp-content/plugins/` directory, or install directly via
+1. Upload the `quick-smtp` folder to the `/wp-content/plugins/` directory, or install directly via
    **Plugins → Add New** in your WordPress dashboard.
 2. Activate the plugin through the **Plugins** menu.
-3. Go to **Settings → SwiftMail SMTP**.
+3. Go to **Settings → Quick SMTP**.
 4. Enter your SMTP host, port, encryption type, username, and password.
 5. Click **Save Settings**.
 6. Click **Send Test Email** to verify the connection.
